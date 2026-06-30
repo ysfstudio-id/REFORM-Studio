@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REFORM Studio — Reformer Pilates & Strength</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --moss: #2b3328;
+        --moss-deep: #1d231b;
+        --bone: #f4efe6;
+        --bone-dim: #e7e0d2;
+        --clay: #b5623f;
+        --clay-light: #d68a66;
+        --line: rgba(244, 239, 230, 0.16);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--moss);
+        color: var(--bone);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Fraunces", serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 28px;
+        backdrop-filter: blur(10px);
+        background: rgba(43, 51, 40, 0.55);
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-family: "Fraunces", serif;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .logo span {
+        color: var(--clay-light);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .nav-links a {
+        opacity: 0.75;
+        transition: opacity 0.2s;
+      }
+      .nav-links a:hover {
+        opacity: 1;
+      }
+      .nav-cta {
+        font-size: 13px;
+        border: 1px solid var(--bone);
+        padding: 9px 18px;
+        border-radius: 2px;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--bone);
+        color: var(--moss-deep);
+      }
+      @media (max-width: 760px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        padding-top: 90px;
+      }
+      .hero-grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.05;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .hero-num {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--clay-light);
+        margin-bottom: 18px;
+        opacity: 0;
+        animation: fadeUp 0.8s 0.1s forwards;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 7vw, 5.6rem);
+        font-weight: 500;
+        line-height: 0.98;
+        letter-spacing: -0.01em;
+        max-width: 880px;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.25s forwards;
+      }
+      .hero h1 em {
+        font-style: italic;
+        font-weight: 300;
+        color: var(--clay-light);
+      }
+      .hero p {
+        margin-top: 26px;
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--bone-dim);
+        max-width: 440px;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.4s forwards;
+      }
+      .hero-actions {
+        margin-top: 38px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeUp 0.9s 0.55s forwards;
+      }
+      .btn-primary {
+        background: var(--clay);
+        color: var(--bone);
+        padding: 15px 28px;
+        border-radius: 2px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        transition:
+          transform 0.25s ease,
+          background 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary:hover {
+        background: var(--clay-light);
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        font-size: 14px;
+        border-bottom: 1px solid var(--bone);
+        padding-bottom: 3px;
+        opacity: 0.85;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-strip {
+        margin-top: 90px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--bone-dim);
+        opacity: 0;
+        animation: fadeUp 0.9s 0.7s forwards;
+      }
+
+      /* SECTION LABEL */
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--clay-light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: var(--clay-light);
+      }
+      section {
+        padding: 110px 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        margin-bottom: 56px;
+        flex-wrap: wrap;
+      }
+      .section-head h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+        font-weight: 500;
+        max-width: 560px;
+      }
+      .section-head p {
+        color: var(--bone-dim);
+        max-width: 320px;
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+
+      /* SCHEDULE */
+      .schedule {
+        background: var(--moss-deep);
+      }
+      .day-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+      }
+      .day-tab {
+        font-size: 13px;
+        padding: 9px 16px;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: transparent;
+        color: var(--bone);
+        font-family: "Inter", sans-serif;
+      }
+      .day-tab.active {
+        background: var(--clay);
+        border-color: var(--clay);
+      }
+      .class-list {
+        display: flex;
+        flex-direction: column;
+      }
+      .class-row {
+        display: grid;
+        grid-template-columns: 90px 1fr auto auto;
+        gap: 20px;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .class-time {
+        font-family: "Fraunces", serif;
+        font-size: 18px;
+        color: var(--clay-light);
+      }
+      .class-name {
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .class-coach {
+        font-size: 13px;
+        color: var(--bone-dim);
+        margin-top: 3px;
+      }
+      .class-spot {
+        font-size: 12px;
+        color: var(--bone-dim);
+        text-align: right;
+        letter-spacing: 0.03em;
+      }
+      .class-book {
+        font-size: 12px;
+        border: 1px solid var(--bone);
+        padding: 8px 14px;
+        border-radius: 2px;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .class-book:hover {
+        background: var(--bone);
+        color: var(--moss-deep);
+      }
+      @media (max-width: 620px) {
+        .class-row {
+          grid-template-columns: 60px 1fr;
+          row-gap: 8px;
+        }
+        .class-spot {
+          display: none;
+        }
+        .class-book {
+          grid-column: 2;
+          justify-self: start;
+        }
+      }
+
+      /* GALLERY */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        grid-template-rows: 240px 240px;
+        gap: 14px;
+      }
+      .gallery-grid > div:nth-child(1) {
+        grid-row: span 2;
+      }
+      .g-item {
+        border-radius: 3px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        padding: 18px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--bone);
+        background: var(--moss-deep);
+      }
+      .g-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(0, 0, 0, 0.6)
+        );
+      }
+      .g-item span {
+        position: relative;
+        z-index: 1;
+      }
+      .g-item img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.85) brightness(0.85);
+        transition:
+          transform 0.6s ease,
+          filter 0.6s ease;
+      }
+      .g-item:hover img {
+        transform: scale(1.06);
+        filter: saturate(1) brightness(0.9);
+      }
+      @media (max-width: 700px) {
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 160px 160px 160px;
+        }
+        .gallery-grid > div:nth-child(1) {
+          grid-row: span 1;
+          grid-column: span 2;
+        }
+      }
+
+      /* BOOKING */
+      .booking {
+        background: var(--bone);
+        color: var(--moss-deep);
+      }
+      .booking .eyebrow {
+        color: var(--clay);
+      }
+      .booking .eyebrow::before {
+        background: var(--clay);
+      }
+      .booking-wrap {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 64px;
+      }
+      @media (max-width: 800px) {
+        .booking-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .booking-info h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+        font-weight: 500;
+        line-height: 1.08;
+        margin-bottom: 20px;
+      }
+      .booking-info p {
+        color: #4a4438;
+        line-height: 1.7;
+        font-size: 15px;
+        max-width: 380px;
+      }
+      .info-row {
+        display: flex;
+        gap: 14px;
+        margin-top: 28px;
+        font-size: 14px;
+        color: #4a4438;
+      }
+      .info-row b {
+        color: var(--moss-deep);
+        display: block;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .field label {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #6b6356;
+      }
+      .field input,
+      .field select {
+        background: transparent;
+        border: none;
+        border-bottom: 1.5px solid #c9c0ad;
+        padding: 10px 2px;
+        font-size: 15px;
+        color: var(--moss-deep);
+        font-family: "Inter", sans-serif;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .field input:focus,
+      .field select:focus {
+        border-color: var(--clay);
+      }
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 480px) {
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .submit-btn {
+        margin-top: 10px;
+        background: var(--moss-deep);
+        color: var(--bone);
+        padding: 16px 28px;
+        border: none;
+        border-radius: 2px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .submit-btn:hover {
+        background: var(--clay);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--moss-deep);
+        padding: 50px 0 30px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--bone-dim);
+      }
+      .footer-links {
+        display: flex;
+        gap: 24px;
+      }
+      .footer-links a {
+        opacity: 0.8;
+      }
+      .footer-links a:hover {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">REFORM<span>.</span></div>
+      <div class="nav-links">
+        <a href="#jadwal">Jadwal</a>
+        <a href="#galeri">Studio</a>
+        <a href="#booking">Booking</a>
+      </div>
+      <a href="#booking" class="nav-cta">Coba Kelas</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-grain"></div>
+      <div class="wrap">
+        <div class="hero-num">Jakarta Selatan — Est. 2024</div>
+        <h1>Gerakan yang <em>disengaja.</em><br />Hasil yang nyata.</h1>
+        <p>
+          Reformer pilates &amp; strength training dalam ruang yang tenang.
+          Kelas kecil, instruktur bersertifikat, perhatian penuh di setiap sesi.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn-primary">Booking Kelas Trial →</a>
+          <a href="#jadwal" class="btn-ghost">Lihat jadwal minggu ini</a>
+        </div>
+        <div class="hero-strip">
+          <span>Kelas mulai 6 orang</span>
+          <span>Instruktur bersertifikat internasional</span>
+          <span>Buka Selasa–Minggu, 06.00–20.00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="jadwal">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Jadwal Kelas</div>
+            <h2>Pilih sesi yang sesuai ritme harianmu.</h2>
+          </div>
+          <p>
+            Slot terbatas 6–8 orang per kelas. Booking minimal 2 jam sebelum
+            sesi dimulai.
+          </p>
+        </div>
+
+        <div class="day-tabs">
+          <button class="day-tab active">Senin</button>
+          <button class="day-tab">Selasa</button>
+          <button class="day-tab">Rabu</button>
+          <button class="day-tab">Kamis</button>
+          <button class="day-tab">Jumat</button>
+          <button class="day-tab">Sabtu</button>
+        </div>
+
+        <div class="class-list">
+          <div class="class-row">
+            <div class="class-time">06.00</div>
+            <div>
+              <div class="class-name">Reformer Flow</div>
+              <div class="class-coach">bersama Naya</div>
+            </div>
+            <div class="class-spot">3 slot tersisa</div>
+            <a class="class-book" href="#booking">Booking</a>
+          </div>
+          <div class="class-row">
+            <div class="class-time">08.30</div>
+            <div>
+              <div class="class-name">Strength Foundation</div>
+              <div class="class-coach">bersama Rama</div>
+            </div>
+            <div class="class-spot">5 slot tersisa</div>
+            <a class="class-book" href="#booking">Booking</a>
+          </div>
+          <div class="class-row">
+            <div class="class-time">17.00</div>
+            <div>
+              <div class="class-name">Reformer Sculpt</div>
+              <div class="class-coach">bersama Naya</div>
+            </div>
+            <div class="class-spot">Hampir penuh</div>
+            <a class="class-book" href="#booking">Booking</a>
+          </div>
+          <div class="class-row">
+            <div class="class-time">19.00</div>
+            <div>
+              <div class="class-name">Slow Burn Mobility</div>
+              <div class="class-coach">bersama Sasa</div>
+            </div>
+            <div class="class-spot">6 slot tersisa</div>
+            <a class="class-book" href="#booking">Booking</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Studio</div>
+            <h2>Ruang yang dirancang untuk fokus.</h2>
+          </div>
+          <p>
+            Cahaya alami, material hangat, dan peralatan reformer premium di
+            setiap sudut.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <div class="g-item g1">
+            <img
+              src="https://images.unsplash.com/photo-1747240549807-fc3962949818?fm=jpg&q=80&w=900&auto=format&fit=crop"
+              alt="Reformer pilates session"
+            /><span>Main Studio Floor</span>
+          </div>
+          <div class="g-item g2">
+            <img
+              src="https://images.unsplash.com/photo-1754257319747-df51c384c0fa?fm=jpg&q=80&w=700&auto=format&fit=crop"
+              alt="Private reformer session"
+            /><span>Private Session Room</span>
+          </div>
+          <div class="g-item g3">
+            <img
+              src="https://images.unsplash.com/photo-1747239202356-764770773c9a?fm=jpg&q=80&w=700&auto=format&fit=crop"
+              alt="Reformer equipment line-up"
+            /><span>Reformer Line-up</span>
+          </div>
+          <div class="g-item g4">
+            <img
+              src="https://images.unsplash.com/photo-1747240549807-fc3962949818?fm=jpg&q=80&w=700&auto=format&fit=crop&crop=bottom"
+              alt="Studio lounge area"
+            /><span>Lounge &amp; Tea Bar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="wrap">
+        <div class="booking-wrap">
+          <div class="booking-info">
+            <div class="eyebrow">Booking Trial</div>
+            <h2>Satu sesi cukup untuk merasakan bedanya.</h2>
+            <p>
+              Isi form ini dan pesan kamu akan masuk langsung ke WhatsApp kami.
+              Tim akan konfirmasi slot dalam waktu 1x24 jam.
+            </p>
+            <div class="info-row">
+              <div><b>Lokasi</b>Jl. Gunawarman No. 12, Kebayoran Baru</div>
+            </div>
+            <div class="info-row">
+              <div><b>Trial Class</b>Rp 150.000 / sesi pertama</div>
+            </div>
+          </div>
+
+          <form id="bookingForm">
+            <div class="field-row">
+              <div class="field">
+                <label>Nama Lengkap</label
+                ><input
+                  type="text"
+                  id="f-name"
+                  placeholder="Nama kamu"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>No. WhatsApp</label
+                ><input
+                  type="tel"
+                  id="f-phone"
+                  placeholder="08xxxxxxxxxx"
+                  required
+                />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Pilih Kelas</label>
+                <select id="f-class">
+                  <option>Reformer Flow — 06.00</option>
+                  <option>Strength Foundation — 08.30</option>
+                  <option>Reformer Sculpt — 17.00</option>
+                  <option>Slow Burn Mobility — 19.00</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Tanggal Diinginkan</label
+                ><input type="date" id="f-date" />
+              </div>
+            </div>
+            <button type="submit" class="submit-btn">
+              Kirim ke WhatsApp →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div
+        class="wrap"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
+          width: 100%;
+        "
+      >
+        <div>© 2026 REFORM Studio — Demo by YSF Studio</div>
+        <div class="footer-links">
+          <a href="#">Instagram</a>
+          <a href="#">WhatsApp</a>
+          <a href="#">Maps</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Tab switching (visual only for demo)
+      document.querySelectorAll(".day-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".day-tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+        });
+      });
+
+      // Booking form -> WhatsApp redirect
+      const WA_NUMBER = "6281234567890"; // ganti dengan nomor WA studio asli
+
+      document
+        .getElementById("bookingForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("f-name").value;
+          const phone = document.getElementById("f-phone").value;
+          const className = document.getElementById("f-class").value;
+          const date =
+            document.getElementById("f-date").value || "(tanggal fleksibel)";
+
+          const message = `Halo REFORM Studio! Saya ingin booking trial class.%0A%0ANama: ${name}%0ANo. WA: ${phone}%0AKelas: ${className}%0ATanggal: ${date}`;
+          const waUrl = `https://wa.me/${WA_NUMBER}?text=${message}`;
+          window.open(waUrl, "_blank");
+        });
+    </script>
+  </body>
+</html>
